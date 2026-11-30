@@ -2,12 +2,56 @@
 
 @theme {
   --font-sans: 'Poppins', sans-serif;
+
+  --color-espresso-950: #1A0D07;
+  --color-espresso-900: #2A1A0E;
+  --color-espresso-800: #3D2314;
+  --color-espresso-700: #5C3520;
+  --color-espresso-600: #7A4A2E;
+
+  --color-caramel-600: #8B5E3C;
+  --color-caramel-500: #A67850;
+  --color-caramel-400: #C49A6C;
+  --color-caramel-300: #D4AA7A;
+  --color-caramel-200: #E2C49A;
+
+  --color-latte-200: #E8DDD0;
+  --color-latte-100: #F0EAE0;
+  --color-latte-50:  #FAF7F2;
+
+  --color-mochaccino: #7A5C44;
+  --color-oatmilk:    #D9CCBB;
+  --color-cream:      #FFFFFF;
 }
+
+@layer components {
+  .btn-accent  { @apply inline-block text-center text-sm font-semibold px-8 py-4 rounded-full transition-colors bg-caramel-400 text-espresso-900 hover:bg-caramel-300; }
+  .btn-outline { @apply inline-block text-center text-sm font-medium px-8 py-4 rounded-full transition-colors border border-latte-50/30 text-latte-50 hover:bg-latte-50/10; }
+  .btn-dark    { @apply inline-block text-center text-sm font-medium px-8 py-4 rounded-full transition-colors bg-espresso-800 text-latte-50 hover:bg-espresso-700; }
+  .btn-pill-sm { @apply text-xs font-medium px-4 py-2 rounded-full bg-espresso-800 text-latte-50 hover:bg-espresso-700 transition-colors; }
+
+  .eyebrow       { @apply text-caramel-600 text-xs font-medium tracking-widest uppercase; }
+  .eyebrow-light { @apply text-caramel-400 text-xs font-medium tracking-widest uppercase; }
+  .body-text     { @apply text-mochaccino leading-relaxed; }
+
+  .section     { @apply py-20 max-w-6xl mx-auto px-5 md:px-8; }
+  .page-banner { @apply py-16 md:py-24 bg-espresso-800 relative overflow-hidden; }
+  .card        { @apply bg-white rounded-2xl p-7; }
+  .icon-box    { @apply w-12 h-12 bg-latte-200 rounded-xl flex items-center justify-center text-caramel-600 mb-5; }
+  .stat-box    { @apply bg-latte-200 rounded-2xl p-4 text-center; }
+
+  .nav-link        { @apply text-sm font-medium text-espresso-800/70 hover:text-espresso-800 transition-colors; }
+  .nav-link-active { @apply text-sm font-medium text-caramel-600; }
+}
+
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
 
 body {
   margin: 0;
   padding: 0;
-  background-color: #000;
-  color: #fff;
+  background-color: #FAF7F2;
+  color: #3D2314;
   font-family: var(--font-sans);
 }
+
