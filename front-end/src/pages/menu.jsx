@@ -3,6 +3,7 @@ import { useMenu } from "../hooks/MenuEasy.jsx";
 import Category from "../components/Category.jsx";
 import Toast from "../components/Toast.jsx";
 import useToast from "../hooks/useToas.jsx";
+import OrderForm from "../components/Form.jsx";
 
 function Menu() {
   const [category, setCategory] = useState("all");
@@ -10,8 +11,59 @@ function Menu() {
   const { menu, loading } = useMenu();
   const total = cart.reduce((sum, c) => sum + c.price * c.qty, 0);
   const { toast, showToast } = useToast();
+  const [order, setOrder] = useState(null);
 
   if (loading) return <p>loading</p>;
+
+  if (order) {
+    return (
+      <main className="flex-1 bg-latte-50 min-h-screen">
+        <section className="pt-24 pb-16 max-w-2xl mx-auto bg-transparent">
+          <div className="bg-cream border border-oatmilk rounded-lg p-6">
+            <h1 className="text-2xl font-bold text-espresso-900 mb-1">
+              Pesanan Berhasil
+            </h1>
+            <p className="text-mochaccino mb-6">Terima kasih, {order.name}!</p>
+
+            <h2 className="font-semibold text-espresso-900 mb-2">
+              Data Pemesan
+            </h2>
+            <div className="text-sm text-espresso-800 mb-6 flex flex-col gap-1">
+              <p>Nama: {order.name}</p>
+              <p>HP: {order.phone}</p>
+              <p>Tipe: {order.type}</p>
+              <p>Pembayaran: {order.payment}</p>
+              {order.note && <p>Catatan: {order.note}</p>}
+            </div>
+
+            <h2 className="font-semibold text-espresso-900 mb-2">Item</h2>
+            {order.items.map((c) => (
+              <div
+                key={c.id}
+                className="flex justify-between py-2 border-b border-oatmilk text-sm">
+                <span className="truncate pr-4">
+                  {c.name} x{c.qty}
+                </span>
+                <span className="font-bold text-caramel-600">
+                  Rp {(c.price * c.qty).toLocaleString("id-ID")}
+                </span>
+              </div>
+            ))}
+
+            <p className="mt-4 text-right text-lg font-bold text-espresso-900">
+              Total: Rp {order.total.toLocaleString("id-ID")}
+            </p>
+
+            <button
+              onClick={() => setOrder(null)}
+              className="mt-6 w-full py-2 rounded-md font-medium bg-espresso-800 text-latte-100 hover:bg-espresso-700">
+              Pesan lagi
+            </button>
+          </div>
+        </section>
+      </main>
+    );
+  }
 
   const filteredMenu = menu.filter((item) => {
     if (category === "all") return true;
@@ -61,8 +113,7 @@ function Menu() {
           {filteredMenu.map((data) => (
             <article
               key={data.id}
-              className="bg-cream rounded-lg overflow-hidden border border-oatmilk shadow-sm"
-            >
+              className="bg-cream rounded-lg overflow-hidden border border-oatmilk shadow-sm">
               <div className="relative aspect-square overflow-hidden">
                 <img
                   src={data.image}
@@ -91,8 +142,7 @@ function Menu() {
                 <button
                   onClick={() => handleAddToCart(data)}
                   disabled={!data.available}
-                  className="mt-3 w-full py-2 rounded-md text-sm font-medium bg-espresso-800 text-latte-100 hover:bg-espresso-700 transition-colors disabled:bg-oatmilk disabled:text-mochaccino disabled:cursor-not-allowed"
-                >
+                  className="mt-3 w-full py-2 rounded-md text-sm font-medium bg-espresso-800 text-latte-100 hover:bg-espresso-700 transition-colors disabled:bg-oatmilk disabled:text-mochaccino disabled:cursor-not-allowed">
                   {data.available ? "Tambah ke keranjang" : "Habis"}
                 </button>
               </div>
@@ -111,8 +161,7 @@ function Menu() {
         {cart.map((c) => (
           <div
             key={c.id}
-            className="grid grid-cols-[1fr_96px_110px_64px] items-center gap-4 py-3 border-b border-oatmilk"
-          >
+            className="grid grid-cols-[1fr_96px_110px_64px] items-center gap-4 py-3 border-b border-oatmilk">
             {/* Nama + harga satuan */}
             <div className="min-w-0">
               <p className="font-semibold text-espresso-900 truncate">
@@ -127,15 +176,13 @@ function Menu() {
             <div className="flex items-center justify-between">
               <button
                 onClick={() => reduceFromCart(c.id)}
-                className="w-7 h-7 rounded bg-latte-200 text-espresso-800 hover:cursor-pointer"
-              >
+                className="w-7 h-7 rounded bg-latte-200 text-espresso-800 hover:cursor-pointer">
                 -
               </button>
               <span className="w-6 text-center">{c.qty}</span>
               <button
                 onClick={() => increaseToCart(c.id)}
-                className="w-7 h-7 rounded bg-latte-200 text-espresso-800 hover:cursor-pointer"
-              >
+                className="w-7 h-7 rounded bg-latte-200 text-espresso-800 hover:cursor-pointer">
                 +
               </button>
             </div>
@@ -148,8 +195,7 @@ function Menu() {
             {/* Hapus */}
             <button
               onClick={() => removeItem(c.id)}
-              className="text-sm text-mochaccino hover:text-espresso-900 hover:cursor-pointer"
-            >
+              className="text-sm text-mochaccino hover:text-espresso-900 hover:cursor-pointer">
               Hapus
             </button>
           </div>
@@ -159,6 +205,16 @@ function Menu() {
           Total: Rp {total.toLocaleString("id-ID")}
         </p>
       </section>
+
+      <OrderForm
+        cart={cart}
+        total={total}
+        onSuccess={(data) => {
+          setOrder(data);
+          setCart([]);
+          showToast("Pesanan berhasil dikirim");
+        }}
+      />
 
       <Toast message={toast} />
     </main>
